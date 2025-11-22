@@ -1,5 +1,3 @@
-include(FetchContent)
-
 FetchContent_Declare(
   unity
   GIT_REPOSITORY https://github.com/ThrowTheSwitch/Unity.git
