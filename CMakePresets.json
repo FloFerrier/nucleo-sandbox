@@ -1,0 +1,25 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "Debug firmware",
+      "displayName": "Build debug firmware on cross-compilation",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/debug",
+      "toolchainFile": "${sourceDir}/cmake/toolchain-arm-none-eabi.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "Test suite",
+      "displayName": "Build test suite on native",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/test",
+      "toolchainFile": "${sourceDir}/cmake/toolchain-native.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    }
+  ]
+}
