@@ -4,10 +4,14 @@ project(MCU_Project ASM C)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+include(FetchContent)
+
 if(CMAKE_CROSSCOMPILING)
 
 	message("Cross-compiling toolchain is detected, the firmware will be build")
+	include(cmake/stm32f4-hal.cmake)
 	add_subdirectory(src)
+	add_subdirectory(third-party)
 
 else()
 

@@ -1,1 +1,7 @@
+# Generated folder for build
 build
+
+# Automatically CMake FetchContent
+third-party/arm_cmsis_5
+third-party/cmsis_device_f4
+third-party/stm32f4xx_hal_driver

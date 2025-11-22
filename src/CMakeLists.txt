@@ -1,13 +1,14 @@
-set(BUILD_TARGET firmware)
+add_executable(firmware)
 
-add_executable(${BUILD_TARGET})
-
-target_sources(${BUILD_TARGET} PRIVATE
-    ${CMAKE_SOURCE_DIR}/config/startup_template.s
+target_sources(firmware PRIVATE
     main.c
 )
 
-target_compile_options(${BUILD_TARGET} PRIVATE
+target_link_libraries(firmware PRIVATE
+    stm32f4_hal_driver
+)
+
+target_compile_options(firmware PRIVATE
     -mcpu=cortex-m4
     -mfpu=fpv4-sp-d16
     -mfloat-abi=hard
@@ -24,7 +25,7 @@ target_compile_options(${BUILD_TARGET} PRIVATE
     -DDEBUG
 )
 
-target_link_options(${BUILD_TARGET} PRIVATE
+target_link_options(firmware PRIVATE
     -T ${CMAKE_SOURCE_DIR}/config/linker_template.ld
     -mcpu=cortex-m4
     -mfpu=fpv4-sp-d16
@@ -39,6 +40,5 @@ target_link_options(${BUILD_TARGET} PRIVATE
 find_program(OPENOCD_Executable Name openocd REQUIRED)
 
 add_custom_target(flash
-    COMMAND ${OPENOCD_Executable} -f ${CMAKE_SOURCE_DIR}/config/openocd.cfg -c "setup stm32f4x stlink" -c "program_release ${CMAKE_CURRENT_BINARY_DIR}/${BUILD_TARGET}.elf"
-    DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/${BUILD_TARGET}.elf
+    COMMAND ${OPENOCD_Executable} -f ${CMAKE_SOURCE_DIR}/config/openocd.cfg -c "setup stm32f4x stlink" -c "program_release $<TARGET_FILE:firmware>"
 )
